@@ -44,7 +44,11 @@ Overall marks = 30% internal marks + 10% assignment marks + 60% final exam marks
 - `analysis.py` — simple preparation, statistics and charts
 - `generate_dataset.py` — creates the original reproducible artificial dataset
 - `requirements.txt` — Python dependencies
-- `Manus_Report.md` — readable transcription of the uploaded Manus-edited report
-- `Project_Report.md` — shorter project summary
+- [Manus-edited report (PDF)](Manus_Report.pdf) and [readable version](Manus_Report.md)
+- [Short project report (PDF)](Project_Report.pdf) and [readable version](Project_Report.md)
 
 **Important:** This dataset is synthetic. Correlations are not evidence of cause and effect. Academic risk flags are demonstration rules, not official college rules.
+
+## Data note
+
+The repository includes the dataset generator rather than a committed copy of the CSV. Run `python generate_dataset.py` before opening the dashboard; this produces `data/students.csv` locally with the fixed random seed.
