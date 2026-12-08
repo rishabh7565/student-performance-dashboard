@@ -1,5 +1,5 @@
 # Student Performance and Attendance Dashboard
-## Manus-edited project report — readable GitHub transcription
+## project report — readable GitHub transcription
 
 **B.Tech Computer Science and Engineering**  
 **Institution:** ABES Engineering College  
