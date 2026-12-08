@@ -1,0 +1,153 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [7 0 R 9 0 R 11 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3287 >>
+stream
+BT /F2 16 Tf 1 0 0 1 49 778 Tm (Student Performance and Attendance Dashboard ##) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 757 Tm (Manus-edited project report - readable GitHub) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 736 Tm (transcription B.Tech Computer Science and Engineering) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 715 Tm (Institution: ABES Engineering College Submitted to: HCL) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 694 Tm (Academic session: 2026-2027 This is a readable Markdown) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 673 Tm (transcription of the supplied Manus-edited Word report.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 652 Tm (The original Word file contains screenshots and more) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 631 Tm (detailed formatting. The roll number has been omitted from) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 610 Tm (this public edition. ## Abstract This project presents an) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 589 Tm (interactive dashboard for studying student attendance and) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 568 Tm (academic performance. The dashboard was developed using) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 547 Tm (Python and Streamlit. It works with a synthetic dataset of) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 526 Tm (500 students from five departments and semesters 1 to 8.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 505 Tm (Pandas and NumPy prepare the data and calculate results.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 484 Tm (Matplotlib and Seaborn are used for charts. Since the) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 463 Tm (dataset is artificial, the findings are suitable for) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 442 Tm (learning and demonstration rather than decisions about) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 421 Tm (real students. ## 1. Introduction Student information is) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 400 Tm (often kept in different spreadsheets. This makes it harder) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 379 Tm (to compare attendance, marks, and study habits. The) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 358 Tm (dashboard brings these values together, so users can) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 337 Tm (filter, view charts, search records, and download data. ##) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 316 Tm (2. Objectives - Calculate overall marks, average) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 295 Tm (attendance, and pass percentage. - Compare student) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 274 Tm (performance by department and semester. - Explore grade) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 253 Tm (distribution and relationships between variables. -) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 232 Tm (Identify records that meet project-defined academic) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 211 Tm (support conditions. - Provide search, filters, and CSV) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 190 Tm (export. ## 3. Tools and technologies | Tool | Purpose | |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 169 Tm (--- | --- | | Python | Main programming language | |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 148 Tm (Pandas and NumPy | Data preparation and calculations | |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 127 Tm (Matplotlib and Seaborn | Charts and visualizations | |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 106 Tm (Streamlit | Interactive dashboard | | CSV and JSON | Input) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 85 Tm (and exported data | ## 4. Dataset The dataset was created) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 64 Tm (with NumPy seed 42 and contains 500 artificial student) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+7 0 obj
+<< /Length 3267 >>
+stream
+BT /F2 16 Tf 1 0 0 1 49 787 Tm (records, covering five departments and semesters 1-8. No) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 766 Tm (real student data is used. The fields are Student_ID,) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 745 Tm (Gender, Department, Semester, Attendance_Percentage,) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 724 Tm (Daily_Study_Hours, Previous_Semester_Marks,) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 703 Tm (Internal_Marks, Assignment_Score, and Final_Exam_Marks. ##) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 682 Tm (5. Methodology The workflow is: load data -> validate and) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 661 Tm (clean -> calculate overall marks, grades and support flags) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 640 Tm (-> calculate summary measures and correlations -> show) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 619 Tm (visualizations in Streamlit -> export selected results.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 598 Tm (The source report states that the original dataset had 500) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 577 Tm (rows before and after cleaning, with no missing or invalid) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 556 Tm (values, duplicate records, or duplicated identifiers) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 535 Tm (removed. Overall marks: 30% internal marks + 10%) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 514 Tm (assignment score + 60% final exam marks. Pass: overall) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 493 Tm (marks of at least 40. Grades: A+ >=90; A 80-89.99; B) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 472 Tm (70-79.99; C 60-69.99; D 50-59.99; E 40-49.99; F below 40.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 451 Tm (Support rules: attendance below 75%, overall marks below) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 430 Tm (50, previous semester marks below 50, and daily study) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 409 Tm (hours below 2. At least two flags mean the record is at) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 388 Tm (risk. Two flags indicate medium risk and three or four) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 367 Tm (indicate high risk. These are project-defined rules, not) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 346 Tm (institutional policy. ## 6. Implementation The full) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 325 Tm (project originally included `generate_dataset.py` for) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 304 Tm (creating synthetic records, `analysis.py` for processing) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 283 Tm (and calculations, `app.py` for the dashboard, tests for) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 262 Tm (analysis and application behavior, and exported) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 241 Tm (charts/results. The GitHub edition keeps a) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 220 Tm (beginner-friendly implementation of the same dataset) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 199 Tm (generation and academic rules. Run `python -m pip install) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 178 Tm (-r requirements.txt`, `python generate_dataset.py`, and) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 157 Tm (then `python -m streamlit run app.py`. ## 7. Dashboard) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 136 Tm (screenshots and explanation The supplied Word report) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 115 Tm (contains six figures: dashboard overview and filters;) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 94 Tm (marks histogram; scatter plots, box plot and Pearson) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 73 Tm (heatmap; academic support table; filtered searchable) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+9 0 obj
+<< /Length 2610 >>
+stream
+BT /F2 16 Tf 1 0 0 1 49 787 Tm (student data; and grading/cleaning information. ## 8.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 766 Tm (Results and findings | Measure | Result | | --- | ---: | |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 745 Tm (Students | 500 | | Average overall marks | 62.29 | |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 724 Tm (Average final exam marks | 59.49 | | Average attendance |) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 703 Tm (78.96% | | Pass / fail | 478 / 22 | | At risk | 110 \(22%\)) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 682 Tm (| | Medium / high risk | 65 / 45 | CSE had the highest) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 661 Tm (mean overall marks \(63.69\) and CE had the lowest \(61.09\).) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 640 Tm (Those below 75% attendance averaged 56.4 overall marks,) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 619 Tm (compared with 65.2 for those at or above 75%. Pearson) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 598 Tm (correlation with final exam marks: attendance 0.38, daily) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 577 Tm (study hours 0.30, previous semester marks 0.61, internal) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 556 Tm (marks 0.61, and assignment score 0.50. Grade counts: A+ 7,) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 535 Tm (A 34, B 109, C 135, D 125, E 68, F 22. The correlations) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 514 Tm (reflect generated data and do not establish real-world) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 493 Tm (cause and effect. ## 9. Limitations The dataset is) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 472 Tm (artificial. Risk flags are simple rules, not a validated) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 451 Tm (predictive model. Actual student data would require) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 430 Tm (permission, privacy safeguards, validation, and) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 409 Tm (supervision. ## 10. Future scope Use authorized anonymized) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 388 Tm (college data, allow configurable grading rules, study) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 367 Tm (changes across semesters, and add secure access controls.) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 346 Tm (## 11. Conclusion The dashboard demonstrates data) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 325 Tm (checking, calculations, visualizations, interactive) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 304 Tm (filters and a rule-based support system. It is appropriate) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 283 Tm (as a learning project, but real institutional use would) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 262 Tm (require additional checks. ## References Official) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 241 Tm (documentation for Python, Pandas, NumPy, Matplotlib,) Tj ET
+BT /F2 16 Tf 1 0 0 1 49 220 Tm (Seaborn, and Streamlit.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000003612 00000 n 
+0000003748 00000 n 
+0000007067 00000 n 
+0000007203 00000 n 
+0000009865 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+10003
+%%EOF
