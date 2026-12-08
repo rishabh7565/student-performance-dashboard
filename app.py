@@ -1,0 +1,118 @@
+"""Simple Streamlit dashboard for synthetic student performance data."""
+import matplotlib.pyplot as plt
+import streamlit as st
+
+from analysis import (
+    DATA_PATH, prepare_data, compute_kpis, filter_students,
+    department_summary, semester_summary, figure_department,
+    figure_grade, figure_marks, figure_relationship, figure_heatmap,
+    figure_boxplot
+)
+from generate_dataset import generate_students, save_dataset
+
+st.set_page_config(page_title="Student Performance Dashboard", layout="wide")
+st.title("Student Performance and Attendance Dashboard")
+st.caption("Learning project using artificial data. No real student records.")
+
+
+@st.cache_data
+def load_data():
+    if not DATA_PATH.exists():
+        save_dataset(generate_students())
+    return prepare_data(DATA_PATH)
+
+
+def show(fig):
+    st.pyplot(fig)
+    plt.close(fig)
+
+
+try:
+    students, cleaning = load_data()
+except (FileNotFoundError, ValueError) as error:
+    st.error(str(error))
+    st.stop()
+
+st.sidebar.header("Filters")
+departments = sorted(students["Department"].unique().tolist())
+semesters = sorted(students["Semester"].unique().tolist())
+genders = sorted(students["Gender"].unique().tolist())
+chosen_departments = st.sidebar.multiselect("Department", departments, default=departments)
+chosen_semesters = st.sidebar.multiselect("Semester", semesters, default=semesters)
+chosen_genders = st.sidebar.multiselect("Gender", genders, default=genders)
+only_risk = st.sidebar.checkbox("Only students needing support")
+selected = filter_students(students, chosen_departments, chosen_semesters,
+                           chosen_genders, only_risk)
+
+if selected.empty:
+    st.warning("No students match the current filters.")
+    st.stop()
+
+kpi = compute_kpis(selected)
+c1, c2, c3, c4, c5 = st.columns(5)
+c1.metric("Students", kpi["total_students"])
+c2.metric("Average marks", kpi["average_marks"])
+c3.metric("Average attendance", f'{kpi["average_attendance"]}%')
+c4.metric("Pass percentage", f'{kpi["pass_percentage"]}%')
+c5.metric("At-risk students", kpi["at_risk_students"])
+
+overview, relations, support, records, notes = st.tabs([
+    "Overview", "Relationships", "Academic Support", "Student Data", "Notes"
+])
+
+with overview:
+    left, right = st.columns(2)
+    with left:
+        show(figure_department(selected))
+        show(figure_marks(selected))
+    with right:
+        show(figure_grade(selected))
+        st.subheader("Semester summary")
+        st.dataframe(semester_summary(selected), hide_index=True)
+    st.subheader("Department summary")
+    st.dataframe(department_summary(selected), hide_index=True)
+
+with relations:
+    left, right = st.columns(2)
+    with left:
+        show(figure_relationship(selected, "Attendance_Percentage",
+                                 "Attendance and exam marks"))
+        show(figure_boxplot(selected))
+    with right:
+        show(figure_relationship(selected, "Daily_Study_Hours",
+                                 "Study hours and exam marks"))
+        if len(selected) >= 3:
+            show(figure_heatmap(selected))
+        else:
+            st.info("Select at least three students for the correlation heatmap.")
+    st.caption("Correlation shows association, not cause and effect.")
+
+with support:
+    risk = selected[selected["At_Risk"]]
+    st.write(f"Students requiring academic support: **{len(risk)}**")
+    st.write("Two risk flags: medium; three or four: high.")
+    st.dataframe(risk, hide_index=True)
+    st.download_button("Download support list", risk.to_csv(index=False),
+                       "at_risk_students.csv", "text/csv")
+
+with records:
+    query = st.text_input("Search student records").strip()
+    table = selected
+    if query:
+        matches = table.astype(str).apply(
+            lambda column: column.str.contains(query, case=False, regex=False)
+        ).any(axis=1)
+        table = table[matches]
+    st.dataframe(table, hide_index=True)
+    st.download_button("Download selected records", table.to_csv(index=False),
+                       "students_filtered.csv", "text/csv")
+
+with notes:
+    st.write("Overall marks = 30% internal + 10% assignments + 60% final exam.")
+    st.write("Pass marks: 40. Grades: A+ 90+, A 80+, B 70+, C 60+, D 50+, E 40+, F below 40.")
+    st.write("Support flags: attendance under 75%, overall marks under 50%, "
+             "previous marks under 50%, or study hours under 2 per day.")
+    st.write("At least two flags means a student is marked at risk.")
+    st.write("These are project rules, not an official college policy.")
+    st.subheader("Data cleaning summary")
+    st.json(cleaning)
