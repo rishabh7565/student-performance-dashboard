@@ -179,3 +179,14 @@ with overview:
         st.dataframe(mix)
         st.download_button("Download grade mix", mix.to_csv(), "grade_mix.csv", "text/csv")
 
+
+from cohorts import progress
+
+with relations:
+    st.subheader("Change since previous semester")
+    margin = st.slider("Minimum change in marks", 1, 25, 5)
+    change_table = progress(selected, margin)
+    st.bar_chart(change_table)
+    st.dataframe(change_table)
+    st.caption("Changes smaller than the chosen margin are grouped as stable.")
+
