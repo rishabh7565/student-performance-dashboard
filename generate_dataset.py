@@ -35,7 +35,7 @@ def generate_students(n_students=500, seed=42):
                  + 1.5 * (study_hours - 3.4) + bonus
                  + rng.normal(0, 10, n_students), 5, 100)
 
-    return pd.DataFrame({
+    frame = pd.DataFrame({
         "Student_ID": student_ids,
         "Gender": gender,
         "Department": department,
@@ -47,6 +47,8 @@ def generate_students(n_students=500, seed=42):
         "Assignment_Score": assignment,
         "Final_Exam_Marks": final,
     })
+    frame.attrs["seed"] = seed
+    return frame
 
 
 def save_dataset(df, output_path=OUTPUT):
@@ -54,7 +56,7 @@ def save_dataset(df, output_path=OUTPUT):
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
     (path.parent / "DATASET_NOTE.txt").write_text(
-        "SYNTHETIC DATASET. Generated with NumPy seed 42. No real students.\n",
+        f"SYNTHETIC DATASET. Rows {len(df)}, seed {df.attrs.get('seed', 'unknown')}. No real students.\n",
         encoding="utf-8")
     return path
 
