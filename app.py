@@ -133,6 +133,9 @@ with records:
         table = table[matches]
     st.caption(f"{len(table)} matching records")
     st.dataframe(table, hide_index=True)
+    if st.checkbox("Remove student IDs from CSV"):
+        st.caption("Other fields may still identify individuals. Use synthetic data only.")
+        table = table.drop(columns="Student_ID")
     st.download_button("Download selected records", table.to_csv(index=False),
                        "students_filtered.csv", "text/csv")
 
