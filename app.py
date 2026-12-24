@@ -44,6 +44,13 @@ only_risk = st.sidebar.checkbox("Only students needing support")
 selected = filter_students(students, chosen_departments, chosen_semesters,
                            chosen_genders, only_risk)
 
+grades = st.sidebar.multiselect("Grades", sorted(students["Grade"].unique()))
+if grades:
+    selected = selected[selected["Grade"].isin(grades)]
+outcome = st.sidebar.radio("Result", ["All", "Pass", "Fail"])
+if outcome != "All":
+    selected = selected[selected["Result"] == outcome]
+
 if selected.empty:
     st.warning("No students match the current filters.")
     st.stop()
