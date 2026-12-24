@@ -87,7 +87,10 @@ with overview:
         st.subheader("Semester summary")
         st.dataframe(semester_summary(selected), hide_index=True)
     st.subheader("Department summary")
-    st.dataframe(department_summary(selected), hide_index=True)
+    departments_table = department_summary(selected)
+    st.dataframe(departments_table, hide_index=True)
+    st.download_button("Download department statistics", departments_table.to_csv(index=False),
+                       "departments.csv", "text/csv")
 
 with relations:
     left, right = st.columns(2)
