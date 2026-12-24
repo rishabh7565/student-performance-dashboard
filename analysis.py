@@ -36,6 +36,10 @@ def prepare_data(path=DATA_PATH):
     valid = df[percentages].ge(0).all(axis=1) & df[percentages].le(100).all(axis=1)
     report["invalid_percentages"] = int((~valid).sum())
     df = df.loc[valid].copy()
+    term = df["Semester"]
+    plausible = df["Daily_Study_Hours"].between(0, 24) & term.ge(1) & term.mod(1).eq(0)
+    report["invalid_time_or_term"] = int((~plausible).sum())
+    df = df.loc[plausible].copy()
     report["duplicate_ids"] = int(df["Student_ID"].duplicated().sum())
     df = df.drop_duplicates(subset=["Student_ID"]).copy()
     report["rows_after"] = len(df)
