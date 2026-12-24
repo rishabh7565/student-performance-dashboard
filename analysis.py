@@ -22,8 +22,9 @@ def prepare_data(path=DATA_PATH):
     if not path.is_file():
         raise FileNotFoundError(f"Missing dataset: {path}. Run python generate_dataset.py")
     df = pd.read_csv(path)
-    if not set(REQUIRED).issubset(df.columns):
-        raise ValueError("Dataset is missing required columns.")
+    missing = sorted(set(REQUIRED) - set(df.columns))
+    if missing:
+        raise ValueError("Missing columns: " + ", ".join(missing))
     report = {"rows_before": len(df)}
     df = df.drop_duplicates().drop_duplicates(subset=["Student_ID"]).copy()
     for col in NUMBERS + ["Semester"]:
