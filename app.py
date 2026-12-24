@@ -142,6 +142,16 @@ with records:
         ).any(axis=1)
         table = table[matches]
     st.caption(f"{len(table)} matching records")
+    if not table.empty:
+        with st.expander("Explain a student's overall score"):
+            sid = st.selectbox("Student ID", table["Student_ID"].tolist())
+            row = table.loc[table["Student_ID"] == sid].iloc[0]
+            weights = pd.Series({"Internal_Marks": .30, "Assignment_Score": .10,
+                                 "Final_Exam_Marks": .60})
+            scores = row[weights.index].astype(float)
+            st.dataframe(pd.DataFrame({"Score": scores, "Weight": weights,
+                                       "Contribution": (weights * scores).round(2)}))
+            st.write("Overall score", row["Overall_Marks"])
     st.dataframe(table, hide_index=True)
     if st.checkbox("Remove student IDs from CSV"):
         st.caption("Other fields may still identify individuals. Use synthetic data only.")
