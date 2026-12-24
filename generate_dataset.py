@@ -15,6 +15,8 @@ def clip(values, low, high):
 
 
 def generate_students(n_students=500, seed=42):
+    if n_students < 1 or seed < 0:
+        raise ValueError("Use a positive student count and nonnegative seed.")
     rng = np.random.default_rng(seed)
     student_ids = [f"STU{i:04d}" for i in range(1, n_students + 1)]
     gender = rng.choice(["Male", "Female", "Other"], n_students, p=[0.52, 0.46, 0.02])
