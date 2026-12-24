@@ -67,6 +67,12 @@ c3.metric("Average attendance", f'{kpi["average_attendance"]}%')
 c4.metric("Pass percentage", f'{kpi["pass_percentage"]}%')
 c5.metric("At-risk students", kpi["at_risk_students"])
 
+with st.expander("Compare selection with all students"):
+    import pandas as pd
+    comparison = pd.DataFrame({"Selection": kpi, "All": compute_kpis(students)})
+    comparison["Difference"] = comparison["Selection"] - comparison["All"]
+    st.dataframe(comparison.round(2))
+
 overview, relations, support, records, notes = st.tabs([
     "Overview", "Relationships", "Academic Support", "Student Data", "Notes"
 ])
