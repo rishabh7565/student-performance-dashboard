@@ -61,3 +61,10 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(frame.At_Risk.tolist(), [False, False, True])
         self.assertIn("Study below 2h", frame.Support_Reasons.iloc[2])
 
+    def test_filters(self):
+        frame, _ = self.clean(generate_students())
+        result = filter_students(frame, ["CSE"], [1, 2], ["Male"], True)
+        expected = frame.query("Department == 'CSE' and Semester in [1, 2] and Gender == 'Male' and At_Risk")
+        pd.testing.assert_frame_equal(result, expected)
+        self.assertEqual(compute_kpis(filter_students(frame, [], [], [])), {})
+
