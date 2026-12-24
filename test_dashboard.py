@@ -21,3 +21,11 @@ class DashboardTests(unittest.TestCase):
             average_marks=62.29, average_attendance=78.96,
             pass_percentage=95.6, at_risk_students=110))
 
+    def test_grades(self):
+        data = generate_students(8)
+        for field in ["Internal_Marks", "Assignment_Score", "Final_Exam_Marks"]:
+            data[field] = [39.9, 40, 50, 60, 70, 80, 90, 100]
+        frame, _ = self.clean(data)
+        self.assertEqual(frame.Grade.tolist(), ["F", "E", "D", "C", "B", "A", "A+", "A+"])
+        self.assertEqual(frame.Result.tolist(), ["Fail"] + ["Pass"] * 7)
+
