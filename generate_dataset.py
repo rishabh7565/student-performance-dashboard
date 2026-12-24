@@ -66,6 +66,9 @@ if __name__ == "__main__":
     parser.add_argument("--students", type=int, default=500)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", default=str(OUTPUT))
+    parser.add_argument("--no-clobber", action="store_true", help="Stop if CSV exists")
     args = parser.parse_args()
+    if args.no_clobber and Path(args.output).exists():
+        parser.error("Output already exists. Choose another --output.")
     file_path = save_dataset(generate_students(args.students, args.seed), args.output)
     print(f"Created {file_path}")
