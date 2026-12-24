@@ -108,6 +108,8 @@ with relations:
     st.caption("Correlation shows association, not cause and effect.")
 
 with support:
+    st.subheader("Support by exam result")
+    st.dataframe(pd.crosstab(selected["Result"], selected["Risk_Level"], margins=True))
     risk = selected[selected["At_Risk"]]
     st.write(f"Students requiring academic support: **{len(risk)}**")
     st.write("Two risk flags: medium; three or four: high.")
