@@ -29,3 +29,12 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(frame.Grade.tolist(), ["F", "E", "D", "C", "B", "A", "A+", "A+"])
         self.assertEqual(frame.Result.tolist(), ["Fail"] + ["Pass"] * 7)
 
+    def test_duplicates(self):
+        data = generate_students(3)
+        data["Student_ID"] = [" 001 ", "001", "001"]
+        data.loc[0, "Gender"] = " "
+        frame, report = self.clean(data)
+        self.assertEqual(frame.Student_ID.tolist(), ["001"])
+        self.assertEqual(report["incomplete"], 1)
+        self.assertEqual(report["duplicate_ids"], 1)
+
