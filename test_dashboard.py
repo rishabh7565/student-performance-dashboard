@@ -68,3 +68,12 @@ class DashboardTests(unittest.TestCase):
         pd.testing.assert_frame_equal(result, expected)
         self.assertEqual(compute_kpis(filter_students(frame, [], [], [])), {})
 
+    def test_constant_charts(self):
+        from analysis import figure_heatmap, figure_relationship
+        import matplotlib.pyplot as plt
+        frame, _ = self.clean(generate_students(1))
+        for chart in [figure_heatmap(frame), figure_relationship(
+                frame, "Daily_Study_Hours", "One row")]:
+            chart.canvas.draw()
+            plt.close(chart)
+
