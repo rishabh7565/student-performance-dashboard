@@ -16,7 +16,7 @@ st.caption("Learning project using artificial data. No real student records.")
 
 
 @st.cache_data
-def load_data():
+def load_data(version):
     if not DATA_PATH.exists():
         save_dataset(generate_students())
     return prepare_data(DATA_PATH)
@@ -28,7 +28,7 @@ def show(fig):
 
 
 try:
-    students, cleaning = load_data()
+    students, cleaning = load_data(DATA_PATH.stat().st_mtime_ns if DATA_PATH.exists() else None)
 except (FileNotFoundError, ValueError) as error:
     st.error(str(error))
     st.stop()
