@@ -113,6 +113,10 @@ with support:
     risk = selected[selected["At_Risk"]]
     st.write(f"Students requiring academic support: **{len(risk)}**")
     st.write("Two risk flags: medium; three or four: high.")
+    if st.checkbox("Show high risk only"):
+        risk = risk[risk["Risk_Level"] == "High"]
+    risk = risk.sort_values(["Risk_Flags", "Overall_Marks"], ascending=[False, True])
+    st.caption(f"{len(risk)} records in this export")
     st.dataframe(risk, hide_index=True)
     st.download_button("Download support list", risk.to_csv(index=False),
                        "at_risk_students.csv", "text/csv")
