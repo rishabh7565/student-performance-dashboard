@@ -60,12 +60,14 @@ def prepare_data(path=DATA_PATH):
         df["Overall_Marks"], bins=[-1, 50, 65, 80, 101], right=False,
         labels=["Needs Improvement", "Average", "Good", "Excellent"]
     ).astype(str)
-    df["Risk_Flags"] = (
-        (df["Attendance_Percentage"] < 75).astype(int)
-        + (df["Overall_Marks"] < 50).astype(int)
-        + (df["Previous_Semester_Marks"] < 50).astype(int)
-        + (df["Daily_Study_Hours"] < 2).astype(int)
-    )
+    rules = pd.DataFrame({
+        "Attendance below 75%": df["Attendance_Percentage"] < 75,
+        "Marks below 50": df["Overall_Marks"] < 50,
+        "Prior marks below 50": df["Previous_Semester_Marks"] < 50,
+        "Study below 2h": df["Daily_Study_Hours"] < 2,
+    })
+    df["Risk_Flags"] = rules.sum(axis=1)
+    df["Support_Reasons"] = rules.apply(lambda row: ", ".join(row.index[row]), axis=1)
     df["At_Risk"] = df["Risk_Flags"] >= 2
     df["Risk_Level"] = df["Risk_Flags"].map(
         {0: "Low", 1: "Low", 2: "Medium", 3: "High", 4: "High"})
