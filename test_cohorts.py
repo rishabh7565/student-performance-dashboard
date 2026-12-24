@@ -30,3 +30,11 @@ class CohortTests(unittest.TestCase):
                               "Final_Exam_Marks": [35]})
         self.assertEqual(components(frame)["Mean contribution"].sum(), 50)
 
+    def test_capacity(self):
+        frame = pd.DataFrame({"Risk_Flags": [0, 1, 2, 3, 4],
+                              "Result": ["Pass", "Fail", "Pass", "Fail", "Fail"]})
+        table = support_capacity(frame)
+        self.assertEqual(table.Queue.tolist(), [4, 3, 2, 1])
+        total = table["Failures in queue"] + table["Failures outside queue"]
+        self.assertTrue(total.eq(3).all())
+
