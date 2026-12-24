@@ -163,7 +163,13 @@ def figure_heatmap(df):
                "Previous_Semester_Marks", "Internal_Marks",
                "Assignment_Score", "Final_Exam_Marks"]
     fig, ax = plt.subplots(figsize=(8, 5))
-    sns.heatmap(df[columns].corr(), annot=True, fmt=".2f", cmap="coolwarm", ax=ax)
+    matrix = df[columns].corr()
+    if matrix.isna().all().all():
+        ax.text(.5, .5, "No varying scores in this selection", ha="center")
+        ax.set_axis_off()
+    else:
+        sns.heatmap(matrix, annot=True, fmt=".2f", cmap="coolwarm",
+                    vmin=-1, vmax=1, center=0, ax=ax)
     ax.set_title("Pearson correlation")
     fig.tight_layout()
     return fig
