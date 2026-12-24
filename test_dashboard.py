@@ -49,3 +49,15 @@ class DashboardTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.clean(data.iloc[:4])
 
+    def test_support(self):
+        data = generate_students(3)
+        for field in ["Internal_Marks", "Assignment_Score", "Final_Exam_Marks",
+                      "Previous_Semester_Marks"]:
+            data[field] = 50
+        data["Attendance_Percentage"] = [75, 74, 74]
+        data["Daily_Study_Hours"] = [2, 2, 1]
+        frame, _ = self.clean(data)
+        self.assertEqual(frame.Risk_Flags.tolist(), [0, 1, 2])
+        self.assertEqual(frame.At_Risk.tolist(), [False, False, True])
+        self.assertIn("Study below 2h", frame.Support_Reasons.iloc[2])
+
