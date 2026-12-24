@@ -42,3 +42,11 @@ def support_capacity(frame):
                      "Failures outside queue": int((failed & ~selected).sum())})
     return pd.DataFrame(rows)
 
+
+def components(frame):
+    weights = {"Internal_Marks": .30, "Assignment_Score": .10, "Final_Exam_Marks": .60}
+    scores = frame[list(weights)]
+    return pd.DataFrame({"Mean": scores.mean(), "Median": scores.median(),
+                         "Below 40": scores.lt(40).sum(),
+                         "Mean contribution": scores.mean() * pd.Series(weights)}).round(2)
+
