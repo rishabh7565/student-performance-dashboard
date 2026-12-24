@@ -86,6 +86,12 @@ with overview:
         show(figure_grade(selected))
         st.subheader("Semester summary")
         st.dataframe(semester_summary(selected), hide_index=True)
+    with st.expander("What if the pass threshold changes?"):
+        target = st.slider("Hypothetical pass mark", 0, 100, 40)
+        passing = int(selected["Overall_Marks"].ge(target).sum())
+        change = passing - int(selected["Result"].eq("Pass").sum())
+        st.metric("Simulated passes", passing, f"{change:+d} vs threshold 40")
+        st.caption("Simulation only. Saved grades and exports remain unchanged.")
     st.subheader("Department summary")
     departments_table = department_summary(selected)
     st.dataframe(departments_table, hide_index=True)
