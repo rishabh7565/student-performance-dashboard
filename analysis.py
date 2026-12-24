@@ -21,11 +21,13 @@ def prepare_data(path=DATA_PATH):
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"Missing dataset: {path}. Run python generate_dataset.py")
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, dtype={"Student_ID": "string"})
     missing = sorted(set(REQUIRED) - set(df.columns))
     if missing:
         raise ValueError("Missing columns: " + ", ".join(missing))
     report = {"rows_before": len(df)}
+    for field in ["Student_ID", "Gender", "Department"]:
+        df[field] = df[field].astype("string").str.strip().replace("", pd.NA)
     df = df.drop_duplicates().drop_duplicates(subset=["Student_ID"]).copy()
     for col in NUMBERS + ["Semester"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
