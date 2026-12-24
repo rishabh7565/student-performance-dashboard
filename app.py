@@ -51,6 +51,10 @@ outcome = st.sidebar.radio("Result", ["All", "Pass", "Fail"])
 if outcome != "All":
     selected = selected[selected["Result"] == outcome]
 
+low, high = st.sidebar.slider("Attendance (%)", 0, 100, (0, 100))
+selected = selected[selected["Attendance_Percentage"].between(low, high)]
+st.sidebar.caption(f"Showing {len(selected)} of {len(students)} students")
+
 if selected.empty:
     st.warning("No students match the current filters.")
     st.stop()
