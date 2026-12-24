@@ -168,3 +168,14 @@ with notes:
     st.write("These are project rules, not an official college policy.")
     st.subheader("Data cleaning summary")
     st.json(cleaning)
+
+from cohorts import grade_mix
+
+with overview:
+    with st.expander("Grade mix by department"):
+        mix = grade_mix(selected)
+        if st.checkbox("Show percentages within each department"):
+            mix = mix.div(mix.sum(axis=1), axis=0).mul(100).round(1)
+        st.dataframe(mix)
+        st.download_button("Download grade mix", mix.to_csv(), "grade_mix.csv", "text/csv")
+
