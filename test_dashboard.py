@@ -38,3 +38,14 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(report["incomplete"], 1)
         self.assertEqual(report["duplicate_ids"], 1)
 
+    def test_ranges(self):
+        data = generate_students(5)
+        data.loc[0, "Attendance_Percentage"] = 101
+        data.loc[1, "Daily_Study_Hours"] = 25
+        data["Semester"] = [1, 1, 1.5, 0, 2]
+        frame, report = self.clean(data)
+        self.assertEqual(len(frame), 1)
+        self.assertEqual(report["rows_removed"], 4)
+        with self.assertRaises(ValueError):
+            self.clean(data.iloc[:4])
+
