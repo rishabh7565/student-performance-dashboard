@@ -123,6 +123,10 @@ with support:
         risk = risk[risk["Risk_Level"] == "High"]
     risk = risk.sort_values(["Risk_Flags", "Overall_Marks"], ascending=[False, True])
     st.caption(f"{len(risk)} records in this export")
+    if not risk.empty:
+        reasons = risk["Support_Reasons"].str.split(", ").explode()
+        st.bar_chart(reasons.value_counts())
+        st.caption("A student may contribute to multiple reasons.")
     st.dataframe(risk, hide_index=True)
     st.download_button("Download support list", risk.to_csv(index=False),
                        "at_risk_students.csv", "text/csv")
