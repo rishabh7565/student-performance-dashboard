@@ -31,3 +31,14 @@ def attendance_bands(frame):
         Pass_percent=("Passing", "mean"),
         Support_percent=("Support", "mean")).round(2)
 
+
+def support_capacity(frame):
+    rows = []
+    for threshold in range(1, 5):
+        selected = frame["Risk_Flags"].ge(threshold)
+        failed = frame["Result"].eq("Fail")
+        rows.append({"Minimum flags": threshold, "Queue": int(selected.sum()),
+                     "Failures in queue": int((failed & selected).sum()),
+                     "Failures outside queue": int((failed & ~selected).sum())})
+    return pd.DataFrame(rows)
+
