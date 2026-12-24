@@ -32,6 +32,10 @@ def prepare_data(path=DATA_PATH):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df = df.dropna(subset=REQUIRED).copy()
     report["incomplete"] = report["rows_before"] - len(df)
+    percentages = [c for c in NUMBERS if c != "Daily_Study_Hours"]
+    valid = df[percentages].ge(0).all(axis=1) & df[percentages].le(100).all(axis=1)
+    report["invalid_percentages"] = int((~valid).sum())
+    df = df.loc[valid].copy()
     report["duplicate_ids"] = int(df["Student_ID"].duplicated().sum())
     df = df.drop_duplicates(subset=["Student_ID"]).copy()
     report["rows_after"] = len(df)
