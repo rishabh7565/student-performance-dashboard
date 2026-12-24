@@ -99,7 +99,9 @@ def department_summary(df):
     return df.groupby("Department", as_index=False).agg(
         Students=("Student_ID", "count"),
         Average_Marks=("Overall_Marks", "mean"),
-        Attendance=("Attendance_Percentage", "mean")
+        Attendance=("Attendance_Percentage", "mean"),
+        Support=("At_Risk", "sum"),
+        Pass_Percent=("Result", lambda values: 100 * values.eq("Pass").mean())
     ).round(2)
 
 
