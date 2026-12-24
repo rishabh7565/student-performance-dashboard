@@ -28,10 +28,12 @@ def prepare_data(path=DATA_PATH):
     report = {"rows_before": len(df)}
     for field in ["Student_ID", "Gender", "Department"]:
         df[field] = df[field].astype("string").str.strip().replace("", pd.NA)
-    df = df.drop_duplicates().drop_duplicates(subset=["Student_ID"]).copy()
     for col in NUMBERS + ["Semester"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df = df.dropna(subset=REQUIRED).copy()
+    report["incomplete"] = report["rows_before"] - len(df)
+    report["duplicate_ids"] = int(df["Student_ID"].duplicated().sum())
+    df = df.drop_duplicates(subset=["Student_ID"]).copy()
     report["rows_after"] = len(df)
     report["rows_removed"] = report["rows_before"] - len(df)
     if df.empty:
