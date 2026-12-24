@@ -108,7 +108,10 @@ def department_summary(df):
 def semester_summary(df):
     return df.groupby("Semester", as_index=False).agg(
         Students=("Student_ID", "count"),
-        Average_Marks=("Overall_Marks", "mean")
+        Average_Marks=("Overall_Marks", "mean"),
+        Median=("Overall_Marks", "median"),
+        Q1=("Overall_Marks", lambda x: x.quantile(.25)),
+        Q3=("Overall_Marks", lambda x: x.quantile(.75))
     ).round(2)
 
 
