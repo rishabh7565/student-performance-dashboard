@@ -151,6 +151,7 @@ def figure_marks(df):
 def figure_relationship(df, x, title):
     fig, ax = plt.subplots(figsize=(7, 4))
     sns.regplot(data=df, x=x, y="Final_Exam_Marks", ax=ax,
+                fit_reg=len(df) >= 3 and df[x].nunique() > 1, ci=None,
                 scatter_kws={"alpha": .4}, line_kws={"color": "black"})
     ax.set_title(title)
     fig.tight_layout()
