@@ -18,3 +18,15 @@ class CohortTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             progress(frame, 0)
 
+    def test_attendance(self):
+        frame = pd.DataFrame({"Student_ID": range(5), "Attendance_Percentage": [0, 60, 75, 85, 100],
+                              "Result": ["Fail"] * 4 + ["Pass"], "At_Risk": [True] * 5})
+        groups = attendance_bands(frame)
+        self.assertEqual(groups.Students.tolist(), [1, 1, 1, 2])
+        self.assertEqual(groups.Pass_percent.iloc[-1], 50)
+
+    def test_weights(self):
+        frame = pd.DataFrame({"Internal_Marks": [70], "Assignment_Score": [80],
+                              "Final_Exam_Marks": [35]})
+        self.assertEqual(components(frame)["Mean contribution"].sum(), 50)
+
