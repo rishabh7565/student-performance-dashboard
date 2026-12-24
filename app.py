@@ -123,12 +123,15 @@ with support:
 
 with records:
     query = st.text_input("Search student records").strip()
+    field = st.selectbox("Search in", ["All columns", *selected.columns])
     table = selected
     if query:
-        matches = table.astype(str).apply(
+        source = table if field == "All columns" else table[[field]]
+        matches = source.astype(str).apply(
             lambda column: column.str.contains(query, case=False, regex=False)
         ).any(axis=1)
         table = table[matches]
+    st.caption(f"{len(table)} matching records")
     st.dataframe(table, hide_index=True)
     st.download_button("Download selected records", table.to_csv(index=False),
                        "students_filtered.csv", "text/csv")
