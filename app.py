@@ -190,3 +190,13 @@ with relations:
     st.dataframe(change_table)
     st.caption("Changes smaller than the chosen margin are grouped as stable.")
 
+
+from cohorts import attendance_bands, components
+
+with relations:
+    with st.expander("Attendance bands and assessment profile"):
+        st.dataframe(attendance_bands(selected))
+        st.caption("Only bands containing students are displayed.")
+        st.dataframe(components(selected))
+        st.caption("Mean contribution is the average score times its assessment weight.")
+
