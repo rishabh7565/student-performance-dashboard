@@ -200,3 +200,15 @@ with relations:
         st.dataframe(components(selected))
         st.caption("Mean contribution is the average score times its assessment weight.")
 
+
+from cohorts import support_capacity
+
+with support:
+    with st.expander("Plan support capacity"):
+        st.caption("The current rule uses two flags. Clear the support-only filter "
+                   "to include students outside the current queue.")
+        capacity = support_capacity(selected)
+        st.dataframe(capacity, hide_index=True)
+        st.download_button("Download queue estimates", capacity.to_csv(index=False),
+                           "capacity.csv", "text/csv")
+
