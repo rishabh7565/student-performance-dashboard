@@ -19,3 +19,15 @@ def progress(frame, margin=5):
     return pd.crosstab(frame["Department"], direction).reindex(
         columns=["Improved", "Stable", "Declined"], fill_value=0)
 
+
+def attendance_bands(frame):
+    labels = ["Below 60%", "60 to <75%", "75 to <85%", "85 to 100%"]
+    band = pd.cut(frame["Attendance_Percentage"], [0, 60, 75, 85, 101],
+                  labels=labels, right=False)
+    work = frame.assign(Passing=frame["Result"].eq("Pass") * 100,
+                        Support=frame["At_Risk"].astype(int) * 100)
+    return work.groupby(band, observed=True).agg(
+        Students=("Student_ID", "size"),
+        Pass_percent=("Passing", "mean"),
+        Support_percent=("Support", "mean")).round(2)
+
