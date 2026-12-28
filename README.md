@@ -1,5 +1,7 @@
 # Student Performance and Attendance Dashboard
 
+[![Automated checks](https://github.com/rishabh7565/student-performance-dashboard/actions/workflows/analytics.yml/badge.svg?branch=main)](https://github.com/rishabh7565/student-performance-dashboard/actions/workflows/analytics.yml) · [Contribute](CONTRIBUTING.md) · [Explore the interactive browser edition](https://rishabh7565.github.io/students/)
+
 A beginner-friendly data analytics dashboard made with **Python and Streamlit**.
 
 This project uses **500 artificial student records** to explore marks, attendance, grades and academic support flags. No real students are included.
@@ -51,3 +53,20 @@ Overall marks = 30% internal marks + 10% assignment marks + 60% final exam marks
 ## Data note
 
 The repository includes the dataset generator rather than a committed copy of the CSV. Run `python generate_dataset.py` before opening the dashboard; this produces `data/students.csv` locally with the fixed random seed.
+
+## How the data moves
+
+```mermaid
+flowchart TD
+  A[Seeded sample data] --> B[Python cleaning]
+  B --> C[Marks and support rules]
+  C --> D[Streamlit dashboard]
+  C --> E[Cohort analysis]
+  C --> F[Browser sample snapshot]
+```
+
+The portfolio edition uses a synthetic snapshot. Run Streamlit locally for the full filtering and export tools.
+
+## Automated checks
+
+Open the [latest workflow](https://github.com/rishabh7565/student-performance-dashboard/actions/workflows/analytics.yml) and expand the test steps for coverage summaries. Coverage measures the code exercised by the tests. It does not guarantee correctness. Dependabot checks dependencies weekly. Review changes before merging.
