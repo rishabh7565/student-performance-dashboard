@@ -28,6 +28,24 @@ Open the local address shown by Streamlit (usually http://localhost:8501).
 
 The generator creates `data/students.csv` using fixed seed 42, so the same 500 artificial records are recreated.
 
+### Reproduce or customize the sample
+
+Generate an independent dataset without overwriting the default CSV:
+
+```bash
+python generate_dataset.py --students 1000 --seed 7 --output data/alternate/students.csv --no-clobber
+```
+
+The `--no-clobber` option stops if the target CSV already exists. The dashboard reads `data/students.csv` by default; the alternate file is useful for separate experiments. Results from different seeds or sample sizes can differ from the baseline below.
+
+### Run the analytics tests
+
+```bash
+python -m unittest discover -v
+```
+
+Tests run without starting the Streamlit UI. If the dashboard reports missing columns or no valid records, regenerate the synthetic default dataset instead of using real student data.
+
 ## Results from the seed-42 dataset
 
 | Metric | Result |
